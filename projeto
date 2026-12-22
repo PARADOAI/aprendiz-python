@@ -1,0 +1,634 @@
+import os
+import json
+import random
+VERMELHO = "\033[31m"
+VERDE = "\033[32m"
+RESET = "\033[0m"
+
+print("Menu dos projetos do arthur")
+escolhaMENU = input("bem vindo pressione enter para ver as opcoes:")
+escolhaMENU2 = input(
+    "1 = jogo de adivinha"
+    " 2 = contador de vogal"
+    " 3 = conversor de temperatura"
+    " 4 = jogo familia:"
+    " 5 calculadora:"
+    " 6 BANCO MASTER:"
+    " 7 Jogo RPG:"
+)
+
+if escolhaMENU2.lower() == "3":
+  print(
+      "------------------------------------------------------------------------"
+  )
+  print("Conversor de temperatura")
+  while True:
+    escolha = input(
+        "Qual temperatura base? Celsius ou Fahrenheit (ou sair): "
+    )
+    if escolha.lower() == "celsius":
+      celsius = float(input("Digite a temperatura em Celsius: "))
+      cfahrenheit = (celsius * 1.8) + 32
+      print(f"A temperatura em Fahrenheit é {cfahrenheit}")
+    elif escolha.lower() == "fahrenheit":
+      fahrenheit = float(input("Digite a temperatura em Fahrenheit: "))
+      ccelsius = (fahrenheit - 32) / 1.8
+      print(f"A temperatura em Celsius é {ccelsius}")
+    elif escolha.lower() == "sair":
+      print("Ok, fechando...")
+      break
+    else:
+      print("Opção inválida!")
+  print(
+      "==========================================================================="
+  )
+
+elif escolhaMENU2.lower() == "2":
+  print("contador de vogais")
+  print("pronto?")
+  while True:
+    total = 0
+    frase = input("digite as vogais ou sair: ")
+    if frase.lower() == "sair":
+      print("ok fechando")
+      break
+    for letra in frase:
+      if letra in "aeiouAEIOU":
+        total += 1
+    print("o valor total é", total)
+  print("=================================================================")
+
+elif escolhaMENU2.lower() == "1":
+  print("bem vindo ao jogo de adivinha")
+  tentativas = 0
+  while True:
+    comeco = input(
+        "aperte enter para continuar ou tutorial para instrucoes ou sair: "
+    )
+    if comeco.lower() == "tutorial":
+      print(
+          "você vai ter que adivinhar um numero de 1 a 50 com estrategia de"
+          " menor e maior"
+      )
+      input("pronto?")
+    elif comeco.lower() == "sair":
+      print("ok fechando")
+      break
+    elif numero == random.randint(1, 50):
+      tentativas = 0
+    else:
+      print (f"{VERMELHO}Ops opcao invalida")
+      while True:
+        chute = int(input("seu palpite: "))
+        tentativas += 1
+        if chute == numero:
+          final = input(
+              f"parabens voce acertou com {tentativas} tentativas continuar ou"
+              " parar?: "
+          )
+          if final.lower() == "parar":
+            break
+          else:
+            numero = random.randint(1, 50)
+            tentativas = 0
+        elif chute < numero:
+          print("o numero secreto é maior")
+        else:
+          print("o numero secreto é menor")
+      break
+elif escolhaMENU2.lower() == "4":
+  print("bem vindo ao jogo da familia")
+  comecojogofamilia = input("Aperte enter para continuar ou T para tutorial: ")
+  if comecojogofamilia.lower() == "t":
+    print(
+        f"{VERMELHO}tutorial, 1 jogo de adivinhacao de 2 a 4 pessoa em que o"
+        " objetivo é acertar a palavra",
+        "a palavra comecara com 1 letra e aumentara de acordo com as"
+        f" tentativas boa sorte e bom jogo{RESET}",
+    )
+    input("pronto ?")
+
+  while True:
+    qtd = int(input("quantos jogadores? (2 a 4): "))
+    if 2 <= qtd <= 4:
+      break
+    print(f"{VERMELHO}Escolha entre 2 e 4 jogadores!{RESET}")
+
+  jogadores = []
+  pontos = []
+
+  for i in range(qtd):
+    nome = input(f"{VERDE}Nome do jogador {i + 1}: {RESET}")
+    jogadores.append(nome)
+    pontos.append(0)
+
+  palavras = [
+      "abelha",
+      "aguia",
+      "alce",
+      "aranha",
+      "arara",
+      "avestruz",
+      "baleia",
+      "barata",
+      "besouro",
+      "bode",
+      "boi",
+      "borboleta",
+      "bufalo",
+      "burro",
+      "cabra",
+      "cachorro",
+      "camelo",
+      "canguru",
+      "capivara",
+      "caranguejo",
+      "carneiro",
+      "castor",
+      "cavalo",
+      "zebra",
+      "chimpanze",
+      "cisne",
+      "coala",
+      "cobra",
+      "coelho",
+      "coruja",
+      "crocodilo",
+      "dinossauro",
+      "dragao",
+      "elefante",
+      "escorpiao",
+      "esquilo",
+      "falcao",
+      "flamingo",
+      "foca",
+      "formiga",
+      "fuinha",
+      "gaivota",
+      "galinha",
+      "galo",
+      "gamba",
+      "ganso",
+      "garca",
+      "gato",
+      "gaviao",
+      "girafa",
+      "golfinho",
+      "gorila",
+      "grilo",
+      "guaxinim",
+      "hamster",
+      "hiena",
+      "hipopotamo",
+      "iguana",
+      "jacare",
+      "jaguar",
+      "javali",
+      "joaninha",
+      "lagarta",
+      "lagarto",
+      "lagosta",
+      "leao",
+      "lebre",
+      "leopardo",
+      "lhama",
+      "libelula",
+      "lobo",
+      "lontra",
+      "lula",
+      "macaco",
+      "mamute",
+      "mariposa",
+      "minhoca",
+      "morcego",
+      "mosca",
+      "mosquito",
+      "mula",
+      "onca",
+      "orangotango",
+      "orca",
+      "ornitorrinco",
+      "ostra",
+      "ourico",
+      "ovelha",
+      "panda",
+      "pantera",
+      "papagaio",
+      "pato",
+      "pavao",
+      "peixe",
+      "pelicano",
+      "pernilongo",
+      "peru",
+      "pinguim",
+      "piolho",
+      "polvo",
+      "abacate",
+      "abacaxi",
+      "abobora",
+      "acai",
+      "acucar",
+      "agua",
+      "alface",
+      "alho",
+      "almoco",
+      "ameixa",
+      "amendoim",
+      "arroz",
+      "azeite",
+      "azeitona",
+      "bacon",
+      "banana",
+      "batata",
+      "berinjela",
+      "beterraba",
+      "bife",
+      "biscoito",
+      "bolacha",
+      "bolo",
+      "brigadeiro",
+      "brocolis",
+      "cafe",
+      "caju",
+      "caldo",
+      "camarao",
+      "canela",
+      "caqui",
+      "caramelo",
+      "carne",
+      "cebola",
+      "cenoura",
+      "cereja",
+      "cerveja",
+      "cha",
+      "chocolate",
+      "churrasco",
+      "coco",
+      "cogumelo",
+      "couve",
+      "coxinha",
+      "creme",
+      "croissant",
+      "cuscuz",
+      "docinho",
+      "empada",
+      "ervilha",
+      "esfirra",
+      "espinafre",
+      "farinha",
+      "feijao",
+      "figo",
+      "frango",
+      "fruta",
+      "gelatina",
+      "gelo",
+      "goiaba",
+      "granola",
+      "hamburguer",
+      "hortela",
+      "iogurte",
+      "jabuticaba",
+      "jaca",
+      "jantar",
+      "jilo",
+      "ketchup",
+      "kiwi",
+      "laranja",
+      "lasanha",
+      "leite",
+      "lentilha",
+      "limao",
+      "linguica",
+      "maca",
+      "macarrao",
+      "maionese",
+      "mamao",
+      "mandioca",
+      "manga",
+      "manteiga",
+      "maracuja",
+      "mel",
+      "melancia",
+      "melao",
+      "milho",
+      "mingau",
+      "morango",
+      "mortadela",
+      "mostarda",
+      "mousse",
+      "omelete",
+      "ovo",
+      "pacoca",
+      "pamonha",
+      "panqueca",
+      "pao",
+      "pastel",
+      "abajur",
+      "agulha",
+      "alfinete",
+      "algodao",
+      "alicate",
+      "almofada",
+      "anel",
+      "antena",
+      "apagador",
+      "apito",
+      "armario",
+      "aspirador",
+      "bacia",
+      "balanca",
+      "balde",
+      "banco",
+      "bandeira",
+      "banheira",
+      "barco",
+      "bateria",
+      "bau",
+      "bengala",
+      "berco",
+      "bicicleta",
+      "binoculo",
+      "boia",
+      "bola",
+      "bolsa",
+      "bomba",
+      "boneca",
+      "borracha",
+      "botina",
+      "brinco",
+      "bussola",
+      "cabide",
+      "cadeado",
+      "cadeira",
+      "caderno",
+      "caixa",
+      "calculadora",
+      "calca",
+      "cama",
+      "camera",
+      "caminhao",
+      "camisa",
+      "camiseta",
+      "caneca",
+      "caneta",
+      "capacete",
+      "carro",
+      "carta",
+      "carteira",
+      "celular",
+      "chave",
+      "chinelo",
+      "chuveiro",
+      "cinto",
+      "cobertor",
+      "colchao",
+      "colher",
+      "computador",
+      "controle",
+      "copo",
+      "corda",
+      "coroa",
+      "cortina",
+      "dado",
+      "dardo",
+      "dentadura",
+      "despertador",
+      "diamante",
+      "disco",
+      "edredom",
+      "elevador",
+      "envelope",
+      "escada",
+      "escova",
+      "escudo",
+      "espada",
+      "espelho",
+      "esponja",
+      "estante",
+      "esteira",
+      "estojo",
+      "extintor",
+      "faca",
+      "ferradura",
+      "ferro",
+      "fita",
+      "flecha",
+      "fogao",
+      "foguete",
+      "folha",
+      "fone",
+      "forno",
+      "fralda",
+      "freezer",
+      "frigideira",
+      "funil",
+      "futebol",
+      "asilo",
+  ]
+  while True:
+      palavra_secreta = random.choice(palavras)
+      vez = random.randint(0, qtd - 1)
+      letras_mostradas = 1
+      while True:
+        dica = palavra_secreta[:letras_mostradas]
+        faltam = "_" * (len(palavra_secreta) - letras_mostradas)
+        print(f"\nVez de: {jogadores[vez]}")
+        print(f"A palavra tem {len(palavra_secreta)} letras: {dica}{faltam}")
+        palpite = input("Qual é a palavra?: ").lower()
+
+        if palpite == palavra_secreta:
+          print(f"{VERDE}parabens voce acertou{RESET}")
+          pontos[vez] += 1
+          break
+        else:
+          print(f"{VERMELHO}Que pena, você errou!{RESET}")
+          letras_mostradas += 1
+          vez = (vez + 1) % qtd
+          if letras_mostradas == len(palavra_secreta):
+            print(
+                f"{VERMELHO}Que pena ninguem acertou a palavra era"
+                f" {palavra_secreta}{RESET}"
+            )
+            break
+
+      while True:
+        placarfinal = input(
+            "(P) para placar (T) para recomecar (S) para sair: "
+        ).lower()
+        if placarfinal == "s":
+          print("ok saindo")
+          break
+        elif placarfinal == "t":
+          print("ok recomecando")
+          break
+        elif placarfinal == "p":
+          print("\n---PLACAR----")
+          for i in range(qtd):
+            print(f"{jogadores[i]}: {pontos[i]} pontos")
+          print("================================")
+        else:
+          print(f"{VERMELHO}Opcao invalida{RESET}")
+
+        if placarfinal == "s":
+          break
+elif escolhaMENU2 == "5":
+  print ("calculadora expert 2000")
+  while True:
+    CONTA = input ("faça a sua conta ou digite sair:") 
+    if CONTA == "sair":
+      print ("ok fechando calculadora")
+      break
+    try:
+     print ("O resultado da conta é",eval(CONTA))
+    except:
+     print ("conta invalida use apenas numeros e operadores +, -, *, /, //.")
+elif escolhaMENU2 == "6":
+  dinheiromaster = 0.0
+  cartaomaster = 0.0
+  dinheirodovorcaro = 80_000_000
+  print ("BANCO BANCO MASTER, SUB-DONO VORCARO"
+         " mais funçôes em breve!"
+         )
+  input ("aperte enter para entrar:")
+  escolhabanco = input ("(C) para criar conta (E) para entrar em existente (S) para sair:")
+  if escolhabanco.lower() == "c":
+    print ("Você esta criando uma conta")
+    nome = input("qual o seu nome?:")
+    idade = int(input ("qual a sua idade:"))
+    if idade >= 18:
+      input ("OK PRESSIONE ENTER PARA CONTINUAR")
+      while True:
+        print ("=====================================================")
+        print (f"NOME", nome)
+        print (f"SALDO", dinheiromaster)
+        print ("SALDO DO CARTÃO", cartaomaster)
+        acoes = input("(E)EMPRESTIMO COM O VORCARO" 
+                      " (D)DEPOSITAR NO CARTAO"
+                      " (SC) SACAR DO CARTAO"
+                      " (P) EMPRESTAR O VORCARO"
+                      " (S) SAIR DO BANCO:"
+                      )
+        if acoes.lower() == "e":
+          valoremprestimo = float(input("Digite o valor do emprestimo, lembrando ele tem apenas 80 milhões:"))
+          if valoremprestimo <= dinheirodovorcaro:
+            dinheiromaster += valoremprestimo
+            dinheirodovorcaro -= valoremprestimo
+            print (VERDE, "EMPRESTIMO CONCLUIDO", RESET)
+          else:
+            print (VERMELHO, "Vorcaro faliu tente novamente mais tarde ou faça um pix para ele", RESET)
+        elif acoes.lower() == "d":
+          piniko = int(input ("quanto você deseja depositar?:"))
+          if piniko > dinheiromaster: 
+            print (VERMELHO, "Você nao tem dinheiro suficiente no saldo para esta ação!", RESET)
+          else:
+            cartaomaster += piniko
+            dinheiromaster -= piniko
+            print (VERDE, "VOCE DEPOSITOU COM SUCESSO", RESET)
+        elif acoes.lower() == "sc":
+          liar = int(input("quando voce deseja sacar?:"))
+          if liar > cartaomaster:
+            print(VERMELHO, "você nao tem dinheiro suficiente no cartao", RESET)
+          else:
+            dinheiromaster += liar
+            cartaomaster -= liar
+            print (VERDE, "VOCE SACOU COM SUCESSO", RESET)
+        elif acoes.lower() == "p":
+          valorac = int(input("quanto voce deseja dar ao vorcaro?:"))
+          if valorac > dinheiromaster:
+            print (VERMELHO, "Você nao tem saldo suficiente para esta ação!", RESET)
+          else:
+            dinheirodovorcaro += valorac
+            dinheiromaster -= valorac
+            print (VERDE, "você depositou com sucesso", RESET)
+        elif acoes.lower() == "s":
+          print ("fechando")
+          break
+    if idade <= 17:
+      print (VERMELHO, "ACESSO NEGADO, MENOR DE IDADE NAO AUTORIZADO", RESET)
+elif escolhaMENU2 == "7":
+  xp = 0
+  xp_necessario = 100
+  vidainimigo = 0
+  vidanossa = 30
+  aumento_xp = 0
+  inimigosvida10 = "ZUMBI", "GRANDE ELFO"
+  inimigovida30 = "ESQUELETO", "OGRO"
+  chefe = "MUTANTE", "CICLOPE"
+  nivel = 1
+  Eacessorio = "nenhum"
+  acessorio1 = "vazio"
+  acessorio2 = "vazio" 
+  acessorio3 = "vazio"
+  
+  bemvindo = input("BEM VINDO AO RPG DO ARTHUR PRESSIONE ENTER PARA CONTINUAR OU T PARA TUTORIAL:")
+  if bemvindo.lower() == "t":
+    print("em construcao")
+    
+  nome_PLAYER = input("Digite o nome do seu Gladiador(a):")
+  print(VERDE, "Belo nome", nome_PLAYER, "vamos em frente!", RESET)
+  apresentacao = input("Para comeco de jogo, aperte enter")
+while True:
+    inventario = input("aperte enter para continuar ou (E) para editar o personagem: ")
+
+    if xp >= xp_necessario:
+        nivel += 1
+        xp -= xp_necessario
+        aumento_xp += 15
+        xp_necessario += 25
+        print(f"{VERDE}Você subiu de nivel parabens, nivel atual:{nivel}{RESET}")
+
+    if inventario.lower() == "e":
+        print("VIDA:", vidanossa)
+        print("forca: 2 a 6")
+        print("Seu acessorio equipado é", Eacessorio)
+        print("inventario: 0:", acessorio1, "1:", acessorio2, "2:", acessorio3)
+        escolhaagr = input("digite o n° do acessorio que você quer usar, so podemos usar 1 por vez!: ")
+        if escolhaagr == "0":
+            Eacessorio = acessorio1
+            print(acessorio1, "EQUIPADO COM SUCESSO")
+        elif escolhaagr == "1":
+            Eacessorio = acessorio2
+            print(acessorio2, "EQUIPADO COM SUCESSO")
+        elif escolhaagr == "2":
+            Eacessorio = acessorio3
+            print(acessorio3, "EQUIPADO COM SUCESSO")
+        else:
+            print("opcao invalida")
+
+    if nivel < 5:
+        inimigo = random.choice(inimigosvida10)
+        vidainimigo = 10
+    elif nivel <= 10:
+        inimigo = random.choice(inimigovida30)
+        vidainimigo = 30
+    else:
+        inimigo = random.choice(chefe)
+        vidainimigo = 100
+
+    input(f"vamos comecar a batalha, o inimigo é: {inimigo} (Vida: {vidainimigo}) - Aperte ENTER")
+
+    while True:
+        input("batalha iniciada aperte enter para dar um golpe: ")
+        nfrc = random.randint(2, 6)
+        vidainimigo -= nfrc
+        print(f"vida do inimigo reduzida para {vidainimigo} cuidado ele vai contra atacar")
+
+        if vidainimigo <= 0:
+            input(f"{VERDE}Você venceu!, aperte ENTER para voltar!{RESET}")
+            xp += 60
+            vidanossa = 100
+            break
+
+        if inimigo in inimigosvida10:
+            forcadeles = random.randint(2, 6)
+        elif inimigo in inimigovida30:
+            forcadeles = random.randint(3, 8)
+        else:
+            forcadeles = random.randint(5, 12)
+
+        vidanossa -= forcadeles
+        input(f"ele contra atacou, sua vida atual é {vidanossa} APERTE ENTER")
+
+        if vidanossa <= 0:
+            input(f"{VERMELHO}Você foi derrotado, aperte ENTER para voltar{RESET}")
+            break
